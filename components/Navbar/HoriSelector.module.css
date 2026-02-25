@@ -1,0 +1,5 @@
+@media (max-width: 768px) {
+    .fix_overflow{
+        overflow-x: hidden;
+    }
+}

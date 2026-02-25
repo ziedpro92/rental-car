@@ -1,0 +1,146 @@
+.navbar {
+  font-family: 'Poppins', sans-serif;
+  position: fixed;
+  top: 20px;
+  left: 34%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px); 
+  
+  border-radius: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  width: 500px;
+  justify-content: space-evenly;
+  display: flex;
+  gap: 10px;
+  z-index: 110000;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 30px;
+  width: 40px;
+  overflow: hidden;
+  background: transparent;
+  color: #333;
+  text-decoration: none;
+}
+
+.navItem:hover,
+.navItem.active {
+  background: rgba(255, 255, 255, 0.6);
+  /* width: 140px; */
+}
+
+/* Show text */
+.navItem:hover span,
+.navItem.active span {
+  display: block;
+}
+
+/* Gradient text */
+.navItem span {
+  display: none;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #5161ce, #7c85e6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+
+/* Base icon styling */
+.icon {
+  font-size: 26px;
+  transition: all 0.3s ease;
+  color: #5e5e5e;
+}
+
+/* Color icons using gradient with mask workaround */
+.navItem:hover .icon,
+.navItem.active .icon {
+  color: #5161ce;
+}
+
+/* Desktop: Expand width only on larger screens */
+@media (min-width: 769px) {
+  .navItem {
+    width: 40px;
+  }
+
+  .navItem:hover,
+  .navItem.active {
+    width: 140px;
+  }
+
+  .navItem span {
+    display: none;
+  }
+
+  .navItem:hover span,
+  .navItem.active span {
+    display: block;
+  }
+}
+
+/* Burger icon (hamburger) */
+.burger {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 110001;
+  cursor: pointer;
+}
+
+.burgerLine {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  margin: 5px 0;
+  transition: 0.4s;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 20px 16px;
+    border-radius: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+
+  .navItem {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 8px;
+    border-radius: 10px;
+  }
+
+  .navItem span {
+    display: block !important;
+  }
+
+  .burger {
+    display: block;
+  }
+}
+
+

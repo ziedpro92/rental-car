@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+
+html{
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.hori-selector .right::before,
+.hori-selector .left::before {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #5161ce;
+}
+
+.hori-selector .right::before {
+  bottom: 0;
+  right: -25px;
+}
+
+.hori-selector .left::before {
+  bottom: 0;
+  left: -25px;
+}
+
+/* ---- Fancy background for banner ---- */
+.banner-bg {
+  position: relative;
+  /* background-color: #f3f4f6;  */
+  z-index: 100;
+  overflow: hidden;
+}
+
+.banner-bg::before,
+.banner-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.25;
+  z-index: 0;
+}
+
+.banner-bg::before {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -100px;
+  background: linear-gradient(135deg, #cfd9ff, #e0e7ff);
+}
+
+.banner-bg::after {
+  width: 250px;
+  height: 250px;
+  bottom: -80px;
+  right: -80px;
+  background: linear-gradient(135deg, #d1f1ff, #ffffff);
+}
+
+
+
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(30px, -20px) scale(1.1);
+  }
+}
+
+.animate-blob {
+  animation: blob 8s infinite ease-in-out;
+}
+
+
+@media (max-width: 768px) {
+  .hori-selector {
+    border-radius: 0 !important;
+    border-top-left-radius: 25px !important;
+    border-bottom-left-radius: 25px !important;
+  }
+  
+  .hori-selector {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+  }
+  
+  .hori-selector .right {
+    bottom: -25px;
+  }
+  
+  .hori-selector .left::before {
+    left: -25px;
+    top: -25px;
+  }
+  
+  .hori-selector .right::before {
+    bottom: -25px;
+    left: -25px;
+  }
+  .nav-item {
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fadeAnimation {
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+
+}

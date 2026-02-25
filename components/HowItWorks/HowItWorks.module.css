@@ -1,0 +1,304 @@
+/* HowItWorks.module.css */
+
+/* Main section styling */
+.howItWorksSection {
+  position: relative;
+  background: linear-gradient(to right, #5161ce 0%, #7c85e6 100%);
+  padding: 2rem 0 6rem; /* increased bottom padding */
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Decorative elements - similar to banner */
+.decorativeElements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.circle1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  right: 5%;
+  animation: float 15s infinite ease-in-out;
+}
+
+.circle2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50px;
+  left: 10%;
+  animation: float 20s infinite ease-in-out reverse;
+}
+
+.circle3 {
+  width: 150px;
+  height: 150px;
+  top: 40%;
+  right: 25%;
+  animation: float 18s infinite ease-in-out 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+/* Text content styling - similar to banner */
+.textContent {
+  position: relative;
+  z-index: 10;
+  color: white;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.8s ease-out;
+}
+
+.textContent.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.tagline {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.heading {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 3rem;
+  }
+}
+
+.accentText {
+  position: relative;
+  display: inline-block;
+}
+
+.accentText::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: white;
+  border-radius: 2px;
+}
+
+.subheading {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+/* Statistics */
+.statsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.statNumber {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.statPlus {
+  font-size: 1.5rem;
+  margin-left: 2px;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+}
+
+/* Steps container */
+.stepsContainer {
+  position: absolute; /* Key change: Absolute positioning */
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1); /* Add box-shadow for depth */
+  transform: translateY(-50px); /* Adjust as needed for vertical position */
+  right: 5%; /* Adjust horizontal position as needed */
+  /* Added width to control the width of the steps container */
+  width: 40%; /* Adjust as needed */
+}
+
+@media (min-width: 768px) {
+  .stepsContainer {
+    padding: 2rem;
+  }
+}
+
+/* Step card */
+.stepCard {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  transform: translateX(30px);
+  opacity: 0;
+  animation-fill-mode: forwards;
+  /* Added z-index to make cards stick out */
+  z-index: 2; /* Adjust as needed */
+  position: relative; /* Required for z-index to work */
+}
+
+.stepCard.visible {
+  animation: slideIn 0.6s forwards;
+}
+
+.stepCard:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.stepCard:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+/* Step number */
+.stepNumberContainer {
+  flex-shrink: 0;
+  margin-right: 1rem;
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #5161ce 0%, #7c85e6 100%);
+  color: white;
+  font-weight: 700;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(81, 97, 206, 0.3);
+}
+
+/* Step content */
+.stepContent {
+  flex: 1;
+}
+
+.stepIconContainer {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: #5161ce;
+}
+
+.stepIcon {
+  stroke-width: 2;
+}
+
+.stepTitle {
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+  color: #1a202c;
+}
+
+.stepDescription {
+  font-size: 0.9rem;
+  color: #4a5568;
+  line-height: 1.4;
+}
+
+/* Step arrow */
+.stepArrow {
+  margin-left: auto;
+  color: #5161ce;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.stepCard:hover .stepArrow {
+  transform: translateX(5px);
+  opacity: 1;
+}
+
+/* Animation keyframes */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .howItWorksSection {
+    padding: 3rem 0;
+  }
+
+  .statsContainer {
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .statNumber {
+    font-size: 2rem;
+  }
+
+  .stepsContainer {
+    margin-top: 2rem;
+  }
+}

@@ -1,0 +1,26 @@
+.findButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #5161ce 0%, #7c85e6 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(81, 97, 206, 0.3);
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.6s forwards;
+  white-space: nowrap;
+  min-width: 200px;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.findButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(81, 97, 206, 0.4);
+  padding-left: 2rem;
+  padding-right: 2rem;
+}

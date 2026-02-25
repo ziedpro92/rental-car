@@ -1,0 +1,283 @@
+/* Banner.module.css */
+
+/* Main section styling */
+.bannerSection {
+  position: relative;
+  background: #fff;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+/* Decorative elements */
+/* .decorativeElements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(81, 97, 206, 0.1) 0%, rgba(81, 97, 206, 0.05) 100%);
+}
+
+.circle1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  right: 1%;
+  animation: float 15s infinite ease-in-out;
+}
+
+.circle2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50px;
+  left: 5%;
+  animation: float 20s infinite ease-in-out reverse;
+}
+
+.circle3 {
+  width: 150px;
+  height: 150px;
+  top: 30%;
+  right: 20%;
+  animation: float 18s infinite ease-in-out 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+} */
+
+/* Text content styling */
+.tagline {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5161ce;
+  background-color: rgba(81, 97, 206, 0.1);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s forwards;
+}
+
+.heading {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.2s forwards;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 3.5rem;
+  }
+}
+
+.accentText {
+  background: linear-gradient(135deg, #5161ce 0%, #7c85e6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+}
+
+.accentText::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #5161ce, rgba(81, 97, 206, 0));
+  border-radius: 2px;
+}
+
+.subheadingCentered {
+  font-size: 1.125rem;
+  color: #4a5568;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.4s forwards;
+}
+
+.subheading {
+  font-size: 1.125rem;
+  color: #4a5568;
+  margin-bottom: 2rem;
+  max-width: 500px;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.4s forwards;
+}
+
+/* Button Container */
+.buttonContainer {
+  z-index: 20;
+  display: flex;
+  justify-content: start;
+  position: relative;
+}
+
+/* Button styling */
+.scheduleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #5161ce 0%, #7c85e6 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(81, 97, 206, 0.3);
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.6s forwards;
+  white-space: nowrap;
+  min-width: 200px;
+  cursor: pointer;
+  justify-content: center;
+}
+
+
+.scheduleButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(81, 97, 206, 0.4);
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.buttonText {
+  transition: all 0.3s ease;
+}
+
+/* Car image with splash effect */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  transform: translateX(50px);
+  opacity: 0;
+  animation: slideIn 1.2s 0.4s forwards ease-out;
+}
+
+@media (min-width: 1024px) {
+  .imageContainer {
+    max-width: 800px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .imageContainer {
+    max-width: 900px;
+  }
+}
+
+.splashWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carImage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  transform-origin: center;
+  
+  -webkit-mask-image: url("/assets/Cars/splash.png");
+  mask-image: url("/assets/Cars/splash.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  
+  -webkit-mask-size: 0% 0%;
+  mask-size: 0% 0%;
+  
+  animation: inkReveal 2s ease-out forwards;
+}
+
+@keyframes inkReveal {
+  0% {
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+    transform: scale(1.1);
+  }
+  100% {
+    -webkit-mask-size: 140% 140%;
+    mask-size: 140% 140%;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .imageContainer {
+    margin-bottom: 2rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+   .bannerSection{
+    padding-bottom: 5rem;
+  }
+  
+  .buttonContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .scheduleButton {
+    width: 100%;
+  }
+  .filterCar{
+    z-index: 999;
+  }
+}
