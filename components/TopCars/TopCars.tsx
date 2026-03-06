@@ -9,37 +9,22 @@ import { motion } from 'framer-motion';
 export default function TopCars() {
   const containerVariants = {
     hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.2,
-      },
-    },
+    visible: { transition: { staggerChildren: 0.2, delayChildren: 0.2 } },
   };
 
   const cardVariants = {
     hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
   };
 
   const fadeUp = {
     hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: 'easeOut' },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
   };
 
   return (
     <section className="relative min-h-screen bg-white overflow-visible py-20 px-4 sm:px-10 lg:px-24">
       <BackgroundDecoration />
-
-      {/* Heading Section */}
       <motion.div
         className="relative z-10 text-center mb-12"
         variants={fadeUp}
@@ -55,7 +40,6 @@ export default function TopCars() {
           Experience unmatched comfort, power, and style in our most rented cars.
         </p>
       </motion.div>
-
       <motion.div
         className="relative z-10 max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         variants={containerVariants}

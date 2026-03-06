@@ -63,29 +63,6 @@ const Footer = () => {
     { icon: Linkedin, href: "#", label: "LinkedIn" }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 15
-      }
-    }
-  };
 
   return (
     <footer className="relative overflow-hidden">
@@ -130,17 +107,14 @@ const Footer = () => {
         {/* Main Footer Content */}
         <div className="bg-white/5 backdrop-blur-md border-t border-white/10">
           <div className="container mx-auto px-6 py-16">
-            <motion.div
-              className="grid grid-cols-1 lg:grid-cols-6 gap-12"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
-            >
+            <div className="grid grid-cols-1 lg:grid-cols-6 gap-12">
               {/* Company Info */}
-              <motion.div 
+              <motion.div
                 className="lg:col-span-2"
-                variants={itemVariants}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
               >
                 <motion.div 
                   className="flex items-center gap-3 mb-6"
@@ -188,21 +162,24 @@ const Footer = () => {
               </motion.div>
 
               {/* Footer Links */}
-              {footerSections.map((section, index) => (
-                <motion.div 
+              {footerSections.map((section) => (
+                <motion.div
                   key={section.title}
-                  variants={itemVariants}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.5 }}
                 >
                   <h4 className="text-lg font-semibold text-white mb-6">{section.title}</h4>
                   <ul className="space-y-3">
                     {section.links.map((link, linkIndex) => (
-                      <motion.li 
+                      <motion.li
                         key={linkIndex}
                         whileHover={{ x: 5 }}
                         transition={{ type: "spring", stiffness: 300 }}
                       >
-                        <a 
-                          href="#" 
+                        <a
+                          href="#"
                           className="text-white/70 hover:text-white transition-colors duration-300"
                         >
                           {link}
@@ -212,33 +189,27 @@ const Footer = () => {
                   </ul>
                 </motion.div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Footer */}
         <div className="bg-white/10 backdrop-blur-md border-t border-white/10">
           <div className="container mx-auto px-6 py-8">
-            <motion.div 
+            <motion.div
               className="flex flex-col md:flex-row items-center justify-between gap-6"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.5 }}
             >
               {/* Copyright */}
-              <motion.p 
-                className="text-white/70 text-center md:text-left"
-                variants={itemVariants}
-              >
+              <p className="text-white/70 text-center md:text-left">
                 © 2024 CarRental Tunisia. All rights reserved. | Designed with ❤️ for exceptional experiences.
-              </motion.p>
+              </p>
 
               {/* Social Links */}
-              <motion.div 
-                className="flex items-center gap-4"
-                variants={itemVariants}
-              >
+              <div className="flex items-center gap-4">
                 {socialLinks.map((social, index) => (
                   <motion.a
                     key={index}
@@ -251,7 +222,7 @@ const Footer = () => {
                     <social.icon className="w-4 h-4" />
                   </motion.a>
                 ))}
-              </motion.div>
+              </div>
 
               {/* Scroll to Top Button */}
               <motion.button
@@ -259,7 +230,6 @@ const Footer = () => {
                 className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                variants={itemVariants}
               >
                 <ArrowUp className="w-5 h-5" />
               </motion.button>
