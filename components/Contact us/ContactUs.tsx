@@ -56,49 +56,6 @@ const ContactUs = () => {
     }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 15
-      }
-    }
-  };
-
-  
-    const fadeUp = {
-        hidden: { opacity: 0, y: 40 },
-        visible: { opacity: 1, y: 0 },
-    };
-
-  const cardVariants = {
-   hidden: { opacity: 0, x: 50 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        type: "spring",
-        stiffness: 80,
-        damping: 20
-      }
-    }
-  };
 
   return (
     <section className="relative min-h-screen bg-white overflow-visible py-20 px-4 sm:px-10 lg:px-24">
@@ -106,10 +63,10 @@ const ContactUs = () => {
     {/* Heading Section */}
     <motion.div
         className="relative z-10 text-center mb-12"
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.3 }}
+        transition={{ duration: 0.5 }}
     >
         <span className={styles.tagline}>Get In Touch</span>
         <h2 className={styles.heading}>
@@ -124,19 +81,15 @@ const ContactUs = () => {
     <div className="relative z-10 max-w-screen-xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Contact Information */}
-        <motion.div
-            className="space-y-6"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
-        >
+        <div className="space-y-6">
             {contactInfo.map((info, index) => (
             <motion.div
                 key={index}
                 className="group bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 overflow-hidden relative"
-                variants={cardVariants}
-                
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{ duration: 0.45 }}
             >
                 
                 <motion.div
@@ -177,15 +130,15 @@ const ContactUs = () => {
                 />
             </motion.div>
             ))}
-        </motion.div>
+        </div>
 
         {/* Contact Form */}
         <motion.div
             className="bg-white rounded-3xl p-8 shadow-lg border border-gray-100"
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
         >
             <form onSubmit={handleSubmit} className="space-y-6 flex flex-col h-full">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

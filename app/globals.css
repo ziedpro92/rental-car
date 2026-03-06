@@ -1,148 +1,61 @@
-@import url('https://fonts.googleapis.com/css?family=Roboto');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Sharp');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary:   #5161ce;
+  --primary-l: #7c85e6;
+  --accent:    #a5b4fc;
+  --yellow:    #facc15;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-
-html{
+html {
   scroll-behavior: smooth;
 }
+
 body {
   font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
-.hori-selector .right::before,
-.hori-selector .left::before {
-  content: '';
-  position: absolute;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background-color: #5161ce;
+/* ── Remove default date-input calendar icon in WebKit ── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
 }
 
-.hori-selector .right::before {
-  bottom: 0;
-  right: -25px;
+/* ── Shared heading styles (used across light sections via Banner.module.css) ── */
+.section-tagline {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background-color: rgba(81, 97, 206, 0.08);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.hori-selector .left::before {
-  bottom: 0;
-  left: -25px;
-}
-
-/* ---- Fancy background for banner ---- */
-.banner-bg {
-  position: relative;
-  /* background-color: #f3f4f6;  */
-  z-index: 100;
-  overflow: hidden;
-}
-
-.banner-bg::before,
-.banner-bg::after {
-  content: '';
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.25;
-  z-index: 0;
-}
-
-.banner-bg::before {
-  width: 300px;
-  height: 300px;
-  top: -100px;
-  left: -100px;
-  background: linear-gradient(135deg, #cfd9ff, #e0e7ff);
-}
-
-.banner-bg::after {
-  width: 250px;
-  height: 250px;
-  bottom: -80px;
-  right: -80px;
-  background: linear-gradient(135deg, #d1f1ff, #ffffff);
-}
-
-
-
+/* ── Blob keyframes used globally ── */
 @keyframes blob {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  50% {
-    transform: translate(30px, -20px) scale(1.1);
-  }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(28px, -18px) scale(1.08); }
 }
-
 .animate-blob {
-  animation: blob 8s infinite ease-in-out;
+  animation: blob 9s infinite ease-in-out;
 }
 
-
+/* ── Responsive media helper ── */
 @media (max-width: 768px) {
-  .hori-selector {
-    border-radius: 0 !important;
-    border-top-left-radius: 25px !important;
-    border-bottom-left-radius: 25px !important;
-  }
-  
-  .hori-selector {
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-  }
-  
-  .hori-selector .right {
-    bottom: -25px;
-  }
-  
-  .hori-selector .left::before {
-    left: -25px;
-    top: -25px;
-  }
-  
-  .hori-selector .right::before {
-    bottom: -25px;
-    left: -25px;
-  }
-  .nav-item {
-    position: relative;
-    z-index: 10;
-  }
+  .nav-item { position: relative; z-index: 10; }
 
   @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-
-  .fadeAnimation {
-    animation: fadeInUp 0.5s ease forwards;
-  }
-
-
+  .fadeAnimation { animation: fadeInUp 0.45s ease forwards; }
 }

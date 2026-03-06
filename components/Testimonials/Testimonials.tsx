@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
 
 const testimonials = [
   {
@@ -54,266 +54,153 @@ const testimonials = [
   },
 ];
 
+/* Double the list so we can animate by -50% for a seamless loop */
+const doubled = [...testimonials, ...testimonials];
+
+function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
+  return (
+    <div className="mb-4 bg-white/10 backdrop-blur-sm rounded-xl p-4 hover:bg-white/15 transition-colors duration-200">
+      <div className="flex items-start gap-3">
+        <img
+          src={t.avatar}
+          alt={t.name}
+          className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+        />
+        <div className="flex-1 min-w-0">
+          <p className="text-white/90 text-sm italic mb-2">"{t.text}"</p>
+          <div className="flex items-center justify-between">
+            <p className="text-xs text-white/70 font-medium">— {t.name}</p>
+            <div className="flex">
+              {[...Array(t.rating)].map((_, i) => (
+                <span key={i} className="material-icons-sharp text-yellow-400 text-sm">star</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const Testimonials = () => {
-  
-  const extendedTestimonials = [...testimonials, ...testimonials, ...testimonials];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 15
-      }
-    }
-  };
+  const headerRef = useRef(null);
+  const headerInView = useInView(headerRef, { once: false, amount: 0.3 });
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <motion.div
+      {/* CSS keyframe animations injected inline */}
+      <style>{`
+        @keyframes scrollUp {
+          from { transform: translateY(0); }
+          to   { transform: translateY(-50%); }
+        }
+        @keyframes scrollDown {
+          from { transform: translateY(-50%); }
+          to   { transform: translateY(0); }
+        }
+        @keyframes scrollLeft {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+        .col-up        { animation: scrollUp   28s linear infinite; }
+        .col-down      { animation: scrollDown 32s linear infinite; }
+        .col-up-slow   { animation: scrollUp   38s linear infinite; }
+        .row-left      { display: flex; width: max-content; animation: scrollLeft 30s linear infinite; }
+      `}</style>
+
+      {/* Background */}
+      <div
         className="absolute inset-0 bg-cover bg-center bg-fixed"
-        style={{
-          backgroundImage: `url('https://t3.ftcdn.net/jpg/05/52/64/84/360_F_552648480_ixeelxn2RPidJO1m0m6DI13aWvPZiliB.jpg')`,
-        }}
-        initial={{ scale: 1.1 }}
-        animate={{
-          scale: [1.1, 1.05, 1.1],
-          transition: {
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }
-        }}
+        style={{ backgroundImage: `url('https://t3.ftcdn.net/jpg/05/52/64/84/360_F_552648480_ixeelxn2RPidJO1m0m6DI13aWvPZiliB.jpg')` }}
       />
-      
-      {/* Overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(135deg,_#5161ce_0%,_#7c85e6_100%)] opacity-90" />
 
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div 
+      {/* Ambient blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
           className="absolute -top-20 -left-20 w-96 h-96 bg-white/5 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-            x: [0, 50, 0],
-            y: [0, -30, 0]
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
+          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         />
-        
-        <motion.div 
+        <motion.div
           className="absolute top-1/2 -right-32 w-80 h-80 bg-purple-500/10 rounded-full blur-2xl"
-          animate={{
-            scale: [1, 1.15, 1],
-            opacity: [0.2, 0.4, 0.2],
-            x: [0, -40, 0],
-            y: [0, 40, 0]
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2
-          }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.4, 0.2] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
         />
       </div>
 
       <div className="relative z-10 container mx-auto px-6 py-16">
         {/* Header */}
-        <motion.div 
+        <motion.div
+          ref={headerRef}
           className="text-center mb-16 max-w-4xl mx-auto"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.3 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.5 }}
         >
-          <motion.div variants={itemVariants}>
-            <motion.div 
-              className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-6 text-white"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              Customer Reviews
-            </motion.div>
-          </motion.div>
-          
-          <motion.h2 
-            className="text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white"
-            variants={itemVariants}
-          >
+          <div className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-6 text-white">
+            Customer Reviews
+          </div>
+
+          <h2 className="text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
             <span className="text-yellow-400">Our </span>
-            <span className="relative">Testimonials
-              <span className="absolute left-0 -bottom-2 w-full h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full"></span>
+            <span className="relative">
+              Testimonials
+              <span className="absolute left-0 -bottom-2 w-full h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full" />
             </span>
-          </motion.h2>
-          
-          <motion.p 
-            className="text-xl text-white/90 leading-relaxed max-w-2xl mx-auto"
-            variants={itemVariants}
-          >
+          </h2>
+
+          <p className="text-xl text-white/90 leading-relaxed max-w-2xl mx-auto">
             Hear what our satisfied customers are saying about their experiences with our premium car rental services.
-          </motion.p>
+          </p>
         </motion.div>
 
-        {/* Testimonials Scroll Container */}
-        <div className="relative max-w-6xl mx-auto ">
-          {/* Gradient Overlays for smooth fade effect */}
-          <div className="absolute top-8 left-8 right-8 h-20  z-20 pointer-events-none " />
-          <div className="absolute bottom-8 left-8 right-8 h-20 z-20 pointer-events-none " />
-          
-          {/* Scrolling Container */}
-          <div className="h-[500px] overflow-hidden relative">
-            {/* Column 1 - Scrolling Up */}
-            <motion.div
-              className="absolute left-0 w-1/3 pr-2"
-              animate={{
-                y: [0, -100 * testimonials.length]
-              }}
-              transition={{
-                duration: 25,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-            >
-              {extendedTestimonials.map((testimonial, i) => (
-                <motion.div
-                  key={`col1-${i}`}
-                  className="mb-4 bg-white/10 backdrop-blur-sm rounded-xl p-4"
-                  whileHover={{ 
-                    backgroundColor: "rgba(255,255,255,0.15)",
-                    scale: 1.02
-                  }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className="flex items-start gap-3">
-                    <img
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      className="w-12 h-12 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="flex-1">
-                      <p className="text-white/90 text-sm italic mb-2">"{testimonial.text}"</p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-white/70 font-medium">— {testimonial.name}</p>
-                        <div className="flex">
-                          {[...Array(testimonial.rating)].map((_, starIndex) => (
-                            <span key={starIndex} className="material-icons-sharp text-yellow-400 text-sm">star</span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+        {/* ── Desktop: 3 scrolling columns ── */}
+        <div className="hidden md:block relative max-w-6xl mx-auto">
+          {/* Top & bottom fade masks */}
+          <div className="absolute top-0 left-0 right-0 h-16 z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to bottom, rgba(81,97,206,0.9), transparent)' }} />
+          <div className="absolute bottom-0 left-0 right-0 h-16 z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to top, rgba(81,97,206,0.9), transparent)' }} />
 
-            {/* Column 2 - Scrolling Down */}
-            <motion.div
-              className="absolute left-1/3 w-1/3 px-1"
-              animate={{
-                y: [-100 * testimonials.length, 0]
-              }}
-              transition={{
-                duration: 30,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-            >
-              {extendedTestimonials.map((testimonial, i) => (
-                <motion.div
-                  key={`col2-${i}`}
-                  className="mb-4 bg-white/10 backdrop-blur-sm rounded-xl p-4"
-                  whileHover={{ 
-                    backgroundColor: "rgba(255,255,255,0.15)",
-                    scale: 1.02
-                  }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className="flex items-start gap-3">
-                    <img
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      className="w-12 h-12 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="flex-1">
-                      <p className="text-white/90 text-sm italic mb-2">"{testimonial.text}"</p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-white/70 font-medium">— {testimonial.name}</p>
-                        <div className="flex">
-                          {[...Array(testimonial.rating)].map((_, starIndex) => (
-                            <span key={starIndex} className="material-icons-sharp text-yellow-400 text-sm">star</span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+          <div className="h-[520px] overflow-hidden flex gap-4">
+            {/* Column 1 — up */}
+            <div className="flex-1 overflow-hidden">
+              <div className="col-up">
+                {doubled.map((t, i) => <TestimonialCard key={`c1-${i}`} t={t} />)}
+              </div>
+            </div>
 
-            {/* Column 3 - Scrolling Up (Different Speed) */}
-            <motion.div
-              className="absolute right-0 w-1/3 pl-2"
-              animate={{
-                y: [0, -100 * testimonials.length]
-              }}
-              transition={{
-                duration: 35,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-            >
-              {extendedTestimonials.map((testimonial, i) => (
-                <motion.div
-                  key={`col3-${i}`}
-                  className="mb-4 bg-white/10 backdrop-blur-sm rounded-xl p-4"
-                  whileHover={{ 
-                    backgroundColor: "rgba(255,255,255,0.15)",
-                    scale: 1.02
-                  }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className="flex items-start gap-3">
-                    <img
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      className="w-12 h-12 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="flex-1">
-                      <p className="text-white/90 text-sm italic mb-2">"{testimonial.text}"</p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-white/70 font-medium">— {testimonial.name}</p>
-                        <div className="flex">
-                          {[...Array(testimonial.rating)].map((_, starIndex) => (
-                            <span key={starIndex} className="material-icons-sharp text-yellow-400 text-sm">star</span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+            {/* Column 2 — down */}
+            <div className="flex-1 overflow-hidden">
+              <div className="col-down">
+                {doubled.map((t, i) => <TestimonialCard key={`c2-${i}`} t={t} />)}
+              </div>
+            </div>
+
+            {/* Column 3 — up slow */}
+            <div className="flex-1 overflow-hidden">
+              <div className="col-up-slow">
+                {doubled.map((t, i) => <TestimonialCard key={`c3-${i}`} t={t} />)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Mobile: horizontal scrolling ticker ── */}
+        <div className="md:hidden relative overflow-hidden">
+          {/* Left & right fade masks */}
+          <div className="absolute top-0 left-0 bottom-0 w-10 z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to right, rgba(81,97,206,0.9), transparent)' }} />
+          <div className="absolute top-0 right-0 bottom-0 w-10 z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to left, rgba(81,97,206,0.9), transparent)' }} />
+
+          <div className="row-left">
+            {doubled.map((t, i) => (
+              <div key={`mob-${i}`} style={{ width: '280px', flexShrink: 0, paddingRight: '12px' }}>
+                <TestimonialCard t={t} />
+              </div>
+            ))}
           </div>
         </div>
       </div>

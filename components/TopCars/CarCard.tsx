@@ -11,9 +11,13 @@ interface CarCardProps {
   type: string;
   price: number;
   features: CarFeature[];
+  rating?: number;
+  reviews?: number;
 }
 
-const CarCard: React.FC<CarCardProps> = ({ name, image, type, price, features }) => {
+const CarCard: React.FC<CarCardProps> = ({ name, image, type, price, features, rating = 4.8, reviews = 128 }) => {
+  const stars = Math.round(rating);
+
   return (
     <div className="rounded-2xl bg-gray-100 shadow-2xl transition duration-300 ease-in-out overflow-hidden min-h-[500px]">
       <div className="relative">
@@ -25,9 +29,19 @@ const CarCard: React.FC<CarCardProps> = ({ name, image, type, price, features })
         <span className="absolute top-3 right-3 bg-indigo-500 text-white text-xs px-2 py-1 rounded-full shadow">
           {type}
         </span>
+        {/* ── Review & stars tag — bottom border of image ── */}
+        <div
+          className="absolute -bottom-[13px] right-2 bg-[#5b71a3] flex items-center px-3 py-1 rounded-[0.5rem] "
+          
+        >
+          <span className="text-sm tracking-wide" style={{ color: '#fbbf24', letterSpacing: '2px' }}>
+            {'★'}
+          </span>
+          <span className="text-white text-xs font-semibold">{rating} ( {reviews} reviews )</span>
+        </div>
       </div>
 
-      <div className="p-5 flex flex-col justify-between relative min-h-[250px]">
+      <div className="p-5 mt-3 flex flex-col justify-between relative min-h-[250px]">
         <h2 className="text-xl font-semibold text-gray-800 text-center mb-4">
           {name}
         </h2>

@@ -1,146 +1,285 @@
+/* ══════════════════════════════════════
+   NAVBAR – Full-width white glass bar
+   (same visual language as original,
+    spans 100% of screen width)
+══════════════════════════════════════ */
+
 .navbar {
   font-family: 'Poppins', sans-serif;
   position: fixed;
-  top: 20px;
-  left: 34%;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px); 
-  
-  border-radius: 50px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
-  padding: 10px;
-  width: 500px;
-  justify-content: space-evenly;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
   display: flex;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 68px;
   z-index: 110000;
+  transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
+.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.4px;
+  transition: color 0.35s ease;
+}
+
+.scrolled .logoText {
+  color: #1a202c;
+}
+
+.logoAccent {
+  color: rgba(253, 230, 138, 0.95);
+  transition: color 0.35s ease;
+}
+
+.scrolled .logoAccent {
+  color: #5161ce;
+}
+
+/* ── Nav links container ── */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Each nav item – original pill-expand style ── */
 .navItem {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 10px;
+  gap: 9px;
+  padding: 9px 12px;
   cursor: pointer;
   transition: all 0.3s ease;
   border-radius: 30px;
-  width: 40px;
+  width: 44px;
   overflow: hidden;
   background: transparent;
-  color: #333;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.scrolled .navItem {
+  color: #555;
 }
 
 .navItem:hover,
 .navItem.active {
-  background: rgba(255, 255, 255, 0.6);
-  /* width: 140px; */
+  background: rgba(255, 255, 255, 0.18);
+  width: 130px;
 }
 
-/* Show text */
-.navItem:hover span,
-.navItem.active span {
-  display: block;
+.scrolled .navItem:hover,
+.scrolled .navItem.active {
+  background: rgba(81, 97, 206, 0.08);
 }
 
-/* Gradient text */
 .navItem span {
   display: none;
   white-space: nowrap;
+  color: rgba(255, 255, 255, 0.95);
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+
+.scrolled .navItem span {
   background: linear-gradient(135deg, #5161ce, #7c85e6);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.navItem:hover span,
+.navItem.active span {
+  display: block;
+}
 
-
-/* Base icon styling */
 .icon {
-  font-size: 26px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
   transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.scrolled .icon {
   color: #5e5e5e;
 }
 
-/* Color icons using gradient with mask workaround */
 .navItem:hover .icon,
 .navItem.active .icon {
+  color: rgba(255, 255, 255, 1);
+}
+
+.scrolled .navItem:hover .icon,
+.scrolled .navItem.active .icon {
   color: #5161ce;
 }
 
-/* Desktop: Expand width only on larger screens */
-@media (min-width: 769px) {
-  .navItem {
-    width: 40px;
-  }
-
-  .navItem:hover,
-  .navItem.active {
-    width: 140px;
-  }
-
-  .navItem span {
-    display: none;
-  }
-
-  .navItem:hover span,
-  .navItem.active span {
-    display: block;
-  }
+/* ── Logo icon color ── */
+.logoIcon {
+  color: rgba(255, 255, 255, 0.95);
+  transition: color 0.35s ease;
 }
 
-/* Burger icon (hamburger) */
+.scrolled .logoIcon {
+  color: #5161ce;
+}
+
+/* ── Sign Up CTA ── */
+.ctaButton {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.2rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+
+.ctaButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.scrolled .ctaButton {
+  background: linear-gradient(135deg, #5161ce 0%, #7c85e6 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(81, 97, 206, 0.35);
+}
+
+.scrolled .ctaButton:hover {
+  box-shadow: 0 8px 22px rgba(81, 97, 206, 0.45);
+}
+
+/* ── Burger (mobile) ── */
 .burger {
   display: none;
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 110001;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
   cursor: pointer;
+  padding: 6px;
 }
 
 .burgerLine {
-  width: 25px;
-  height: 3px;
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.scrolled .burgerLine {
   background: #333;
-  margin: 5px 0;
-  transition: 0.4s;
 }
 
-/* Responsive styles */
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
-    padding: 20px 16px;
-    border-radius: 0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-  }
+/* ── Mobile menu nav icons — override white to visible dark ── */
+.mobileMenu .icon,
+.mobileNavItem .icon {
+  color: #5e5e5e;
+}
 
-  .navItem {
-    width: 100%;
-    justify-content: flex-start;
-    padding: 12px 8px;
-    border-radius: 10px;
-  }
+.mobileNavItem:hover .icon,
+.mobileNavItem.active .icon {
+  color: #5161ce;
+}
 
-  .navItem span {
-    display: block !important;
-  }
+/* ── Mobile dropdown ── */
+.mobileMenu {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  padding: 1rem 1.25rem 1.5rem;
+  z-index: 109999;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
 
+.mobileNavItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: #444;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.mobileNavItem:hover,
+.mobileNavItem.active {
+  background: rgba(81, 97, 206, 0.07);
+  color: #5161ce;
+}
+
+.mobileCta {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, #5161ce 0%, #7c85e6 100%);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .navLinks,
+  .ctaButton {
+    display: none;
+  }
   .burger {
-    display: block;
+    display: flex;
+  }
+  .navbar {
+    padding: 0 1.25rem;
   }
 }
-
-
